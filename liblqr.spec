@@ -9,6 +9,7 @@ Group:		Libraries
 Source0:	https://github.com/carlobaldassi/liblqr/archive/v%{version}/%{name}-%{version}.tar.gz
 # Source0-md5:	c460fe171d2e5449559365b89c709a5e
 Patch0:		%{name}-am.patch
+Patch1:		gcc15.patch
 URL:		http://liblqr.wikidot.com/
 BuildRequires:	autoconf >= 2.68
 BuildRequires:	automake >= 1:1.11
@@ -56,6 +57,7 @@ Statyczna biblioteka lqr.
 %prep
 %setup -q -n %{name}-%{version}
 %patch -P0 -p1
+%patch -P1 -p1
 
 %build
 %{__libtoolize}
